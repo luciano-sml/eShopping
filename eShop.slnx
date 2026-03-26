@@ -1,1 +1,8 @@
-<Solution />
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Catalog/">
+    <Project Path="Catalog.Domain/Catalog.Domain.csproj" Id="51c39cd3-d9f0-4b34-a9aa-c444fcfc59bf" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
