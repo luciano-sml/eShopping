@@ -1,9 +1,4 @@
-﻿using Catalog.Domain.Catalog.Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Catalog.Domain
+﻿namespace Catalog.Domain.Entities
 {
     internal class Category: BaseEntity
     {

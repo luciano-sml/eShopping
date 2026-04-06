@@ -1,11 +1,11 @@
-﻿using Catalog.Domain.Catalog.Domain;
+﻿using Catalog.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 using System.Xml.Linq;
 
-namespace Catalog.Domain
+namespace Catalog.Domain.Entities
 {
     internal class Product :BaseEntity
     {

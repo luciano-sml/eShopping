@@ -2,14 +2,13 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Catalog.Domain
+
+    namespace Catalog.Domain.Entities
 {
-    namespace Catalog.Domain
-    {
         internal class BaseEntity
         {
             public string Id { get; set; }
         }
     }
 
-}
+
