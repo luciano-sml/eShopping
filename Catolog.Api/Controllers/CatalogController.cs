@@ -27,7 +27,7 @@ namespace Catolog.Api.Controllers
             return Ok(products);
         }
 
-        [HttpGet]
+       /* [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts(
     int? categoryId,
     int? brandId)
@@ -47,9 +47,9 @@ namespace Catolog.Api.Controllers
             var products = await query.ToListAsync();
             return Ok(products);
         }
+*/
 
-
-        [HttpGet]
+       /* [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts(
     string? search, int? categoryId, int? brandId, string? sort,
     int page = 1, int pageSize = 20)
@@ -57,10 +57,10 @@ namespace Catolog.Api.Controllers
             // ... build 'query' as IQueryable with filters ...
             // ... count, apply sorting and pagination ...
             // ... execute and return results ...
-        }
+        }*/
 
 
-        [HttpGet("{id}")]
+       /* [HttpGet("{id}")]
         public async Task<ActionResult<Product>> GetProductById(int id)
         {
             var product = await _context.Products
@@ -72,9 +72,9 @@ namespace Catolog.Api.Controllers
                 return NotFound(); // returns 404 if no product with that ID
             }
             return Ok(product);
-        }
+        }*/
 
-        [HttpPost]
+       /* [HttpPost]
         public async Task<ActionResult<Product>> CreateProduct(Product newProduct)
         {
             // Validate CategoryId and BrandId (optional)
@@ -82,11 +82,11 @@ namespace Catolog.Api.Controllers
             await _context.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetProductById), new { id = newProduct.Id }, newProduct);
-        }
+        }*/
 
 
 
-        [HttpPut("{id}")]
+       /* [HttpPut("{id}")]
         public async Task<IActionResult> UpdateProduct(int id, Product updatedProduct)
         {
             if (id != updatedProduct.Id)
@@ -113,7 +113,7 @@ namespace Catolog.Api.Controllers
 
             return NoContent();
         }
-
+*/
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProduct(int id)

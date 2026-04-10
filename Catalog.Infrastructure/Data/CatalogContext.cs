@@ -18,8 +18,12 @@ namespace Catalog.Infrastructure.Data
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Brand> Brands => Set<Brand>();
 
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(CatalogContext)
+                .Assembly);
             // Fluent API configurations (optional, if needed to supplement conventions)
 
             // Example: ensure Name fields have a max length and are required
