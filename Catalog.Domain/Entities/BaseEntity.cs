@@ -5,7 +5,7 @@ using System.Text;
 
     namespace Catalog.Domain.Entities
 {
-        internal class BaseEntity
+        public class BaseEntity
         {
             public string Id { get; set; }
         }

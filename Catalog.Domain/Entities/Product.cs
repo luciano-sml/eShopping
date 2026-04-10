@@ -7,7 +7,7 @@ using System.Xml.Linq;
 
 namespace Catalog.Domain.Entities
 {
-    internal class Product :BaseEntity
+    public class Product :BaseEntity
     {
         public required string Name { get; set; }
         public string? Description { get; set; }
