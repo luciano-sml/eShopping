@@ -7,6 +7,6 @@ namespace Catalog.Domain.Repositories
 {
     public interface IBrandRepository
     {
-        Task<IEnumerable<Category>> GetAllBrands();
+        Task<IEnumerable<Brand>> GetAllBrands();
     }
 }

@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Catalog.Domain.Repositories
 {
-    public interface ITypesRepository
+    public interface ICategoryRepository
     {
         Task<IEnumerable<Category>> GetAllCategories();
     }
