@@ -2,11 +2,11 @@ using MediatR;
 
 namespace Catalog.Application.Queries;
 
-public class DeleteProductByIdQuery : IRequest<bool>
+public class DeleteProductCommand : IRequest<bool>
 {
     public string Id { get; set; }
 
-    public DeleteProductByIdQuery(string id)
+    public DeleteProductCommand(string id)
     {
         Id = id;
     }

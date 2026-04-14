@@ -1,5 +1,5 @@
 using Catalog.Application.Responses;
-using Catalog.Core.Specs;
+using Catalog.Domain.Specs;
 using MediatR;
 
 namespace Catalog.Application.Queries;

@@ -53,7 +53,7 @@ namespace Catalog.Infrastructure.Repositories
 
 
 
-        /*public async Task<Pagination<Product>> GetProducts(CatalogSpecParams catalogSpecParams)
+        public async Task<Pagination<Product>> GetProducts(CatalogSpecParams catalogSpecParams)
         {
             
             var filter = builder.Empty;
@@ -130,7 +130,7 @@ namespace Catalog.Infrastructure.Repositories
                         .ToListAsync();
             }
         }
-*/
+
 
 
     }
