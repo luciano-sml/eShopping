@@ -1,0 +1,19 @@
+using AutoMapper;
+using Catalog.Application.Commands;
+using Catalog.Application.Responses;
+using Catalog.Domain.Entities;
+using Catalog.Domain.Specs;
+
+namespace Catalog.Application.Mappers;
+
+public class ProductMappingProfile : Profile
+{
+    public ProductMappingProfile()
+    {
+        CreateMap<Product, ProductResponse>().ReverseMap();
+        CreateMap<Product, CreateProductCommand>().ReverseMap();
+        CreateMap<Brand, BrandResponse>().ReverseMap();
+        CreateMap<Category, TypesResponse>().ReverseMap();
+        CreateMap<Pagination<Product>, Pagination<ProductResponse>>().ReverseMap();
+    }
+}
