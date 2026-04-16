@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace Catalog.Application.Queries;
+namespace Catalog.Application.Commands;
 
 public class DeleteProductCommand : IRequest<bool>
 {

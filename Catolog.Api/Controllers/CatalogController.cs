@@ -1,132 +1,122 @@
-﻿using Catalog.Domain.Entities;
+﻿using Catalog.API.Controllers;
+using Catalog.Application.Commands;
+using Catalog.Application.Queries;
+using Catalog.Application.Responses;
+using Catalog.Domain.Entities;
+using Catalog.Domain.Specs;
 using Catalog.Infrastructure.Context;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 
-namespace Catolog.Api.Controllers
+public class CatalogController : ApiController
 {
-    [ApiController]
-    [Route("api/v1/[controller]")]
-    public class CatalogController : ControllerBase
+    private readonly IMediator _mediator;
+    private readonly ILogger<CatalogController> _logger;
+    //private readonly ICorrelationIdGenerator _correlationIdGenerator;
+
+    public CatalogController(IMediator mediator, ILogger<CatalogController> logger)
     {
-        private readonly CatalogContext _context;
+        _mediator = mediator;
+        _logger = logger;
+       
+    }
 
-        public CatalogController(CatalogContext context)
+    [HttpGet]
+    [Route("[action]/{id}", Name = "GetProductById")]
+    [ProducesResponseType(typeof(ProductResponse), (int)HttpStatusCode.OK)]
+    [ProducesResponseType((int)HttpStatusCode.NotFound)]
+    public async Task<ActionResult<ProductResponse>> GetProductById(int id)
+    {
+        var query = new GetProductByIdQuery(id);
+        var result = await _mediator.Send(query);
+        return Ok(result);
+    }
+
+    [HttpGet]
+    [Route("[action]/{productName}", Name = "GetProductByProductName")]
+    [ProducesResponseType(typeof(IList<ProductResponse>), (int)HttpStatusCode.OK)]
+    public async Task<ActionResult<IList<ProductResponse>>> GetProductByProductName(string productName)
+    {
+        var query = new GetProductByNameQuery(productName);
+        var result = await _mediator.Send(query);
+        return Ok(result);
+    }
+
+    [HttpGet]
+    [Route("GetAllProducts")]
+    [ProducesResponseType(typeof(IList<ProductResponse>), (int)HttpStatusCode.OK)]
+    public async Task<ActionResult<IList<ProductResponse>>> GetAllProducts([FromQuery] CatalogSpecParams catalogSpecParams)
+    {
+        try
         {
-            _context = context;
+            var query = new GetAllProductsQuery(catalogSpecParams);
+            var result = await _mediator.Send(query);
+            _logger.LogInformation("All products retrieved");
+            return Ok(result);
         }
-
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
+        catch (Exception e)
         {
-            // Retrieve all products, including category and brand info
-            var products = await _context.Products
-                                         .Include(p => p.Category)
-                                         .Include(p => p.Brand)
-                                         .ToListAsync();
-            return Ok(products);
+            _logger.LogError(e, "An Exception has occured: {Exception}");
+            throw;
         }
+    }
 
-       /* [HttpGet]
-        public async Task<ActionResult<IEnumerable<Product>>> GetProducts(
-    int? categoryId,
-    int? brandId)
-        {
-            IQueryable<Product> query = _context.Products
-                                                .Include(p => p.Category)
-                                                .Include(p => p.Brand);
-            if (categoryId.HasValue)
-            {
-                query = query.Where(p => p.CategoryId == categoryId.Value);
-            }
-            if (brandId.HasValue)
-            {
-                query = query.Where(p => p.BrandId == brandId.Value);
-            }
+    [HttpGet]
+    [Route("GetAllBrands")]
+    [ProducesResponseType(typeof(IList<BrandResponse>), (int)HttpStatusCode.OK)]
+    public async Task<ActionResult<IList<BrandResponse>>> GetAllBrands()
+    {
+        var query = new GetAllBrandsQuery();
+        var result = await _mediator.Send(query);
+        return Ok(result);
+    }
 
-            var products = await query.ToListAsync();
-            return Ok(products);
-        }
-*/
+    [HttpGet]
+    [Route("GetAllTypes")]
+    [ProducesResponseType(typeof(IList<CategoryResponse>), (int)HttpStatusCode.OK)]
+    public async Task<ActionResult<IList<CategoryResponse>>> GetAllTypes()
+    {
+        var query = new GetAllTypesQuery();
+        var result = await _mediator.Send(query);
+        return Ok(result);
+    }
 
-       /* [HttpGet]
-        public async Task<ActionResult<IEnumerable<Product>>> GetProducts(
-    string? search, int? categoryId, int? brandId, string? sort,
-    int page = 1, int pageSize = 20)
-        {
-            // ... build 'query' as IQueryable with filters ...
-            // ... count, apply sorting and pagination ...
-            // ... execute and return results ...
-        }*/
+    [HttpGet]
+    [Route("[action]/{brand}", Name = "GetProductsByBrandName")]
+    [ProducesResponseType(typeof(IList<ProductResponse>), (int)HttpStatusCode.OK)]
+    public async Task<ActionResult<IList<ProductResponse>>> GetProductsByBrandName(string brand)
+    {
+        var query = new GetProductByBrandQuery(brand);
+        var result = await _mediator.Send(query);
+        return Ok(result);
+    }
 
+    [HttpPost]
+    [Route("CreateProduct")]
+    [ProducesResponseType(typeof(ProductResponse), (int)HttpStatusCode.OK)]
+    public async Task<ActionResult<ProductResponse>> CreateProduct([FromBody] CreateProductCommand productCommand)
+    {
+        var result = await _mediator.Send(productCommand);
+        return Ok(result);
+    }
 
-       /* [HttpGet("{id}")]
-        public async Task<ActionResult<Product>> GetProductById(int id)
-        {
-            var product = await _context.Products
-                                        .Include(p => p.Category)
-                                        .Include(p => p.Brand)
-                                        .FirstOrDefaultAsync(p => p.Id == id);
-            if (product == null)
-            {
-                return NotFound(); // returns 404 if no product with that ID
-            }
-            return Ok(product);
-        }*/
-
-       /* [HttpPost]
-        public async Task<ActionResult<Product>> CreateProduct(Product newProduct)
-        {
-            // Validate CategoryId and BrandId (optional)
-            _context.Products.Add(newProduct);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetProductById), new { id = newProduct.Id }, newProduct);
-        }*/
-
-
-
-       /* [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateProduct(int id, Product updatedProduct)
-        {
-            if (id != updatedProduct.Id)
-            {
-                return BadRequest("Product ID mismatch");
-            }
-
-            bool exists = await _context.Products.AnyAsync(p => p.Id == id);
-            if (!exists)
-            {
-                return NotFound();
-            }
-
-            _context.Entry(updatedProduct).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                throw;
-            }
-
-            return NoContent();
-        }
-*/
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteProduct(int id)
-        {
-            var product = await _context.Products.FindAsync(id);
-            if (product == null)
-            {
-                return NotFound();
-            }
-
-            _context.Products.Remove(product);
-            await _context.SaveChangesAsync();
-            return NoContent();
-        }
+    [HttpPut]
+    [Route("UpdateProduct")]
+    [ProducesResponseType(typeof(bool), (int)HttpStatusCode.OK)]
+    public async Task<IActionResult> UpdateProduct([FromBody] UpdateProductCommand productCommand)
+    {
+        var result = await _mediator.Send(productCommand);
+        return Ok(result);
+    }
+    [HttpDelete]
+    [Route("{id}", Name = "DeleteProduct")]
+    [ProducesResponseType(typeof(bool), (int)HttpStatusCode.OK)]
+    public async Task<IActionResult> DeleteProduct(string id)
+    {
+        var query = new DeleteProductByIdCommand(id);
+        var result = await _mediator.Send(query);
+        return Ok(result);
     }
 }
