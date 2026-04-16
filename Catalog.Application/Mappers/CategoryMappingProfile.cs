@@ -13,7 +13,7 @@ public class CategoryMappingProfile : Profile
         CreateMap<Product, ProductResponse>().ReverseMap();
         CreateMap<Product, CreateProductCommand>().ReverseMap();
         CreateMap<Brand, BrandResponse>().ReverseMap();
-        CreateMap<Category, TypesResponse>().ReverseMap();
+        CreateMap<Category, CategoryResponse>().ReverseMap();
         CreateMap<Pagination<Product>, Pagination<ProductResponse>>().ReverseMap();
     }
 }

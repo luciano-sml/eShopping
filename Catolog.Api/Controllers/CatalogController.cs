@@ -1,5 +1,5 @@
 ﻿using Catalog.Domain.Entities;
-using Catalog.Infrastructure.Data;
+using Catalog.Infrastructure.Context;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

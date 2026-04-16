@@ -10,7 +10,7 @@ namespace Catalog.Domain.Repositories
     {
         Task<Pagination<Product>> GetProducts(CatalogSpecParams catalogSpecParams);
         Task<Product> GetProduct(int id);
-        Task<IEnumerable<Product>> GetProductByName(string name);
+        Task<Product> GetProductByName(string name);
         Task<IEnumerable<Product>> GetProductByBrand(string name);
         Task<Product> CreateProduct(Product product);
         Task<Product> UpdateProduct(Product product);

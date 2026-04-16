@@ -1,6 +1,6 @@
 namespace Catalog.Application.Responses;
 
-public class TypesResponse
+public class CategoryResponse
 {
     public string Id { get; set; }
     public string Name { get; set; }

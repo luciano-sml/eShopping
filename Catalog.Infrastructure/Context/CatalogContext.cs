@@ -5,7 +5,7 @@ using System.Reflection.Emit;
 using System.Text;
 using Catalog.Domain.Entities;
 
-namespace Catalog.Infrastructure.Data
+namespace Catalog.Infrastructure.Context
 {
     public class CatalogContext : DbContext
     {

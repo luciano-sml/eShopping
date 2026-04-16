@@ -1,4 +1,4 @@
-using Catalog.Infrastructure.Data;
+using Catalog.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

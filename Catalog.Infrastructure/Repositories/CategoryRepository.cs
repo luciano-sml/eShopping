@@ -1,6 +1,6 @@
 ﻿using Catalog.Domain.Entities;
 using Catalog.Domain.Repositories;
-using Catalog.Infrastructure.Data;
+using Catalog.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Catalog.Application.Handlers;
 
-public class GetAllTypesHandler : IRequestHandler<GetAllTypesQuery, IList<TypesResponse>>
+public class GetAllTypesHandler : IRequestHandler<GetAllTypesQuery, IList<CategoryResponse>>
 {
     private readonly ICategoryRepository _typesRepository;
 
@@ -14,10 +14,10 @@ public class GetAllTypesHandler : IRequestHandler<GetAllTypesQuery, IList<TypesR
     {
         _typesRepository = typesRepository;
     }
-    public async Task<IList<TypesResponse>> Handle(GetAllTypesQuery request, CancellationToken cancellationToken)
+    public async Task<IList<CategoryResponse>> Handle(GetAllTypesQuery request, CancellationToken cancellationToken)
     {
         var typesList = await _typesRepository.GetAllCategories();
-        var typesResponseList = CategoryMapper.Mapper.Map<IList<TypesResponse>>(typesList);
+        var typesResponseList = CategoryMapper.Mapper.Map<IList<CategoryResponse>>(typesList);
         return typesResponseList;
     }
 }
