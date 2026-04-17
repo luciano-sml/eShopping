@@ -17,14 +17,14 @@ public class CreateProductHandler : IRequestHandler<CreateProductCommand, Produc
     }
     public async Task<ProductResponse> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
-        var productEntity = CategoryMapper.Mapper.Map<Product>(request);
+        var productEntity = CatalogMapper.Mapper.Map<Product>(request);
         if (productEntity is null)
         {
             throw new ApplicationException("There is an issue with mapping while creating new product");
         }
 
         var newProduct = await _productRepository.CreateProduct(productEntity);
-        var productResponse = CategoryMapper.Mapper.Map<ProductResponse>(newProduct);
+        var productResponse = CatalogMapper.Mapper.Map<ProductResponse>(newProduct);
         return productResponse;
     }
 }

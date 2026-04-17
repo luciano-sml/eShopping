@@ -17,7 +17,7 @@ public class GetAllTypesHandler : IRequestHandler<GetAllTypesQuery, IList<Catego
     public async Task<IList<CategoryResponse>> Handle(GetAllTypesQuery request, CancellationToken cancellationToken)
     {
         var typesList = await _typesRepository.GetAllCategories();
-        var typesResponseList = CategoryMapper.Mapper.Map<IList<CategoryResponse>>(typesList);
+        var typesResponseList = CatalogMapper.Mapper.Map<IList<CategoryResponse>>(typesList);
         return typesResponseList;
     }
 }

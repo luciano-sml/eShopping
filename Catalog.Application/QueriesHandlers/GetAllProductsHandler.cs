@@ -21,7 +21,7 @@ public class GetAllProductsHandler: IRequestHandler<GetAllProductsQuery, Paginat
     public async Task<Pagination<ProductResponse>> Handle(GetAllProductsQuery request, CancellationToken cancellationToken)
     {
         var productList = await _productRepository.GetProducts(request.CatalogSpecParams);
-        var productResponseList = CategoryMapper.Mapper.Map<Pagination<ProductResponse>>(productList);
+        var productResponseList = CatalogMapper.Mapper.Map<Pagination<ProductResponse>>(productList);
         _logger.LogDebug("Received Product List.Total Count: {productList}", productResponseList.Count);
         return productResponseList;
     }

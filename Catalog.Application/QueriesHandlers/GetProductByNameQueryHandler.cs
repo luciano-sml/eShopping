@@ -17,7 +17,7 @@ public class GetProductByNameQueryHandler : IRequestHandler<GetProductByNameQuer
     public async Task<IList<ProductResponse>> Handle(GetProductByNameQuery request, CancellationToken cancellationToken)
     {
         var productList = await _productRepository.GetProductByName(request.Name);
-        var productResponseList = CategoryMapper.Mapper.Map<IList<ProductResponse>>(productList);
+        var productResponseList = CatalogMapper.Mapper.Map<IList<ProductResponse>>(productList);
         return productResponseList;
     }
 }

@@ -17,7 +17,7 @@ public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, P
     public async Task<ProductResponse> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
     {
         var product = await _productRepository.GetProduct(request.Id);
-        var productResponse = CategoryMapper.Mapper.Map<ProductResponse>(product);
+        var productResponse = CatalogMapper.Mapper.Map<ProductResponse>(product);
         return productResponse;
     }
 }

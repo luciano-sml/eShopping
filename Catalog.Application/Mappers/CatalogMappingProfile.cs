@@ -6,9 +6,9 @@ using Catalog.Domain.Specs;
 
 namespace Catalog.Application.Mappers;
 
-public class CategoryMappingProfile : Profile
+public class CatalogMappingProfile : Profile
 {
-    public CategoryMappingProfile()
+    public CatalogMappingProfile()
     {
         CreateMap<Product, ProductResponse>().ReverseMap();
         CreateMap<Product, CreateProductCommand>().ReverseMap();

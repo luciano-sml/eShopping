@@ -18,7 +18,7 @@ public class GetAllBrandsHandler : IRequestHandler<GetAllBrandsQuery, IList<Bran
     public async Task<IList<BrandResponse>> Handle(GetAllBrandsQuery request, CancellationToken cancellationToken)
     {
         var brandList = await _brandRepository.GetAllBrands();
-        var brandResponseList = CategoryMapper.Mapper.Map<IList<Brand>, IList<BrandResponse>>(brandList.ToList());
+        var brandResponseList = CatalogMapper.Mapper.Map<IList<Brand>, IList<BrandResponse>>(brandList.ToList());
         return brandResponseList;
     }
 }
