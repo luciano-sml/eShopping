@@ -9,7 +9,7 @@ namespace Catalog.Domain.Repositories
     public interface IProductRepository
     {
         Task<Pagination<Product>> GetProducts(CatalogSpecParams catalogSpecParams);
-        Task<Product> GetProduct(int id);
+        Task<Product> GetProduct(string id);
         Task<Product> GetProductByName(string name);
         Task<IEnumerable<Product>> GetProductByBrand(string name);
         Task<Product> CreateProduct(Product product);

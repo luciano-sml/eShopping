@@ -30,8 +30,6 @@ builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IBrandRepository, BrandRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
-
-
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

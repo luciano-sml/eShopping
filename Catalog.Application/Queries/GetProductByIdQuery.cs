@@ -5,9 +5,9 @@ namespace Catalog.Application.Queries;
 
 public class GetProductByIdQuery: IRequest<ProductResponse>
 {
-    public int Id { get; set; }
+    public string Id { get; set; }
 
-    public GetProductByIdQuery(int id)
+    public GetProductByIdQuery(string id)
     {
         Id = id;
     }

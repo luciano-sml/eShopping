@@ -28,7 +28,7 @@ namespace Catalog.Infrastructure.Repositories
             return product;
         }
 
-        public async Task<Product> GetProduct(int id)
+        public async Task<Product> GetProduct(string id)
         {
             //return await _context.Produtos.FindAsync(id);
             return await _context.Products.Include(c => c.Category)
