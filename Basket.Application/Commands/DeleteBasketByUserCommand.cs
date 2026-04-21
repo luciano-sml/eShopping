@@ -1,0 +1,13 @@
+using MediatR;
+
+namespace Basket.Application.Commands;
+
+public class DeleteBasketByUserCommand : IRequest
+{
+    public string UserId { get; set; }
+
+    public DeleteBasketByUserCommand(string userId)
+    {
+        UserId = userId;
+    }
+}
