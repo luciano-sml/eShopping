@@ -13,5 +13,8 @@
     <Project Path="Catalog.Infrastructure/Catalog.Infrastructure.csproj" Id="e9b28cfc-ae2c-440f-9669-917d5b10c77c" />
     <Project Path="Catolog.Api/Catolog.Api.csproj" Id="7f22e13f-0be1-4bd6-a7f3-76ee5b31fe39" />
   </Folder>
+  <Folder Name="/src/Services/Ordering/">
+    <Project Path="Ordering.Domain/Ordering.Domain.csproj" Id="c862320c-cab3-4bdd-9cc2-dd735bae65ec" />
+  </Folder>
   <Folder Name="/tests/" />
 </Solution>

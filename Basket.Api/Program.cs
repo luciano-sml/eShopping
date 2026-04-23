@@ -4,6 +4,7 @@ using Basket.Infrastructure.Repositories;
 using Catalog.Application.Mappers;
 using System.Reflection;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -16,7 +17,7 @@ builder.Services.AddControllers();
 //Redis Settings
 builder.Services.AddStackExchangeRedisCache(options =>
 {
-    options.Configuration = Configuration.GetValue<string>("CacheSettings:ConnectionString");
+    options.Configuration = builder.Configuration.GetValue<string>("CacheSettings:ConnectionString");
 });
 builder.Services.AddAutoMapper(cfg =>
 {
@@ -26,18 +27,6 @@ builder.Services.AddMediatR(cfg => {
     cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
 });
 builder.Services.AddScoped<IBasketRepository, BasketRepository>();
-
-
-
-
-
-
-
-
-
-
-
-
 
 builder.Services.AddOpenApi();
 
