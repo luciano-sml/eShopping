@@ -1,4 +1,5 @@
 using Basket.Application.Commands;
+
 //using Basket.Application.GrpcService;
 using Basket.Application.Mappers;
 using Basket.Application.Responses;
@@ -6,7 +7,7 @@ using Basket.Domain.Entities;
 using Basket.Domain.Repositories;
 using MediatR;
 
-namespace Basket.Application.Handlers;
+namespace Basket.Application.Handlers.CommandsHandlers;
 
 public class CreateShoppingCartCommandHandler : IRequestHandler<CreateShoppingCartCommand, ShoppingCartResponse>
 {

@@ -2,7 +2,7 @@ using Basket.Application.Commands;
 using Basket.Domain.Repositories;
 using MediatR;
 
-namespace Basket.Application.Handlers;
+namespace Basket.Application.Handlers.CommandsHandlers;
 
 public class DeleteBasketByUserHandler: IRequestHandler<DeleteBasketByUserCommand>
 {

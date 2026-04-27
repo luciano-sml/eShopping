@@ -1,4 +1,4 @@
-﻿using eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+﻿using Ordering.Domain.OrderAggregate;
 
 namespace Ordering.Domain.Repositories;
 
@@ -7,9 +7,7 @@ namespace Ordering.Domain.Repositories;
 
 public interface IOrderRepository 
 {
-    Order Add(Order order);
-
-    void Update(Order order);
-
-    Task<Order> GetAsync(int orderId);
+    Task<Order> CreateAsync(Order order);
+    Task<Order> UpdateAsync(Order order);
+    Task<Order> GetByIdAsync(int orderId);
 }

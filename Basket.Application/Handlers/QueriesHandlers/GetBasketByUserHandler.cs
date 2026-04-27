@@ -4,7 +4,7 @@ using Basket.Application.Responses;
 using Basket.Domain.Repositories;
 using MediatR;
 
-namespace Basket.Application.Handlers;
+namespace Basket.Application.Handlers.QueriesHandlers;
 
 public class GetBasketByUserHandler : IRequestHandler<GetBasketByUserQuery, ShoppingCartResponse>
 {

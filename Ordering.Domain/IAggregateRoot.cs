@@ -1,4 +1,4 @@
-﻿namespace eShop.Ordering.Domain;
+﻿namespace Ordering.Domain;
 
 public interface IAggregateRoot { }
 
