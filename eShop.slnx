@@ -15,6 +15,7 @@
   </Folder>
   <Folder Name="/src/Services/Ordering/">
     <Project Path="Order.Infrastructure/Ordering.Infrastructure.csproj" Id="6966e3ca-4d39-4d97-822d-c4da223599c6" />
+    <Project Path="Ordering.Api/Ordering.Api.csproj" Id="71884209-c778-4682-95dc-4f5cd5945e25" />
     <Project Path="Ordering.Application/Ordering.Application.csproj" Id="d6e1578d-57d9-426f-aa91-54f8b8facc11" />
     <Project Path="Ordering.Domain/Ordering.Domain.csproj" Id="c862320c-cab3-4bdd-9cc2-dd735bae65ec" />
   </Folder>

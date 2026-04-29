@@ -35,5 +35,22 @@ public class Order : IAggregateRoot
         }
         Status = OrderStatus.Completed;
     }
+
+    public void AddItem(int productId, string productName, decimal unitPrice, int quantity)
+    {
+        if (quantity <= 0)
+        {
+            throw new ArgumentException("Quantity must be greater than zero.");
+        }
+        var orderItem = new OrderItem
+        {
+            ProductId = productId,
+            ProductName = productName,
+            UnitPrice = unitPrice,
+            Quantity = quantity
+        };
+        OrderItems.Add(orderItem);
+        TotalPrice += unitPrice * quantity; // Update total price when adding an item
+    }
 }
 
