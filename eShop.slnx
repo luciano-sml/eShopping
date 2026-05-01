@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/Infastructure/">
+    <Project Path="Identity/Identity.csproj" Id="0292fd6c-eb0d-443a-ae4a-85640d79714b" />
+  </Folder>
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Basket/">
     <Project Path="Basket.Api/Basket.Api.csproj" Id="443008d6-1ae2-4af8-85a7-9bacb197acb8" />
